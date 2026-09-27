@@ -1,0 +1,199 @@
+:root {
+    --color-fondo: #0d0d0d;
+    --color-superficie: #111111;
+    --color-borde-suave: #1e1e1e;
+    --color-borde-medio: #2a2a2a;
+    --color-rojo: #8b0000;
+    --color-rojo-vivo: #c0392b;
+    --color-texto: #c9c9c9;
+    --color-texto-suave: #b0b0b0;
+    --color-texto-tenue: #888888;
+    --color-texto-muted: #555555;
+    --color-blanco: #e8e8e8;
+    --color-hover-btn: #f0f0f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.8;
+}
+
+header {
+    background-color: var(--color-superficie);
+    text-align: center;
+    padding: 55px 20px 35px;
+    border-bottom: 2px solid var(--color-rojo);
+}
+
+.red-john-tag {
+    font-family: Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: var(--color-rojo);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+header h1 {
+    font-family: Arial, sans-serif;
+    font-size: 3.8rem;
+    font-weight: bold;
+    color: var(--color-blanco);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+header .subtitulo {
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    color: var(--color-texto-muted);
+    letter-spacing: 2px;
+    font-style: italic;
+}
+
+nav {
+    background-color: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde-medio);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li a {
+    display: block;
+    padding: 16px 35px;
+    color: var(--color-texto-tenue);
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--color-blanco);
+    border-bottom: 2px solid var(--color-rojo);
+}
+
+main {
+    max-width: 820px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+.imagen-seccion {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.imagen-seccion img {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 2px;
+    border: 1px solid var(--color-rojo);
+    filter: grayscale(20%);
+}
+
+.bloque {
+    margin-bottom: 55px;
+    padding: 35px 40px;
+    background-color: var(--color-superficie);
+    border-top: 2px solid var(--color-borde-suave);
+}
+
+.opinion {
+    border-left: 3px solid var(--color-rojo);
+}
+
+.bloque h2 {
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: normal;
+    color: var(--color-rojo);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.bloque p {
+    font-size: 1.05rem;
+    color: var(--color-texto-suave);
+    text-align: justify;
+    margin-bottom: 16px;
+}
+
+.bloque p:last-child {
+    margin-bottom: 0;
+}
+
+.rojo {
+    color: var(--color-rojo-vivo);
+    font-weight: bold;
+}
+
+.bloque ul {
+    list-style: none;
+    padding: 0;
+}
+
+.bloque ul li {
+    padding: 11px 0 11px 20px;
+    border-bottom: 1px solid var(--color-borde-suave);
+    position: relative;
+    color: var(--color-texto-suave);
+    font-size: 1.02rem;
+}
+
+.bloque ul li::before {
+    content: "—";
+    color: var(--color-rojo);
+    position: absolute;
+    left: 0;
+}
+
+.bloque ul li:last-child {
+    border-bottom: none;
+}
+
+.boton-contenedor {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-recomendar {
+    background-color: transparent;
+    color: var(--color-texto);
+    border: 1px solid var(--color-rojo);
+    padding: 13px 38px;
+    font-family: Arial, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.btn-recomendar:hover {
+    background-color: var(--color-rojo);
+    color: var(--color-hover-btn);
+    border-color: var(--color-rojo);
+}

@@ -1,0 +1,295 @@
+NOMBRE: Sebastian Alejandro Ferreras Perez
+MATRÍCULA: 2025-1987
+PRÁCTICA: 2 — Mi Rincón Personal
+--- index.html ---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Rincon Personal - Sebastian Ferreras</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="#sobre-mi">Sobre mi</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#intereses">Intereses</a>
+        </nav>
+        <h1 class="titulo">Mi Rincon Personal - Sebastian Alejandro Ferreras Perez</h1>
+    </header>
+
+    <main class="contenedor">
+        <section id="sobre-mi" class="seccion-perfil">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80" alt="Foto de programacion" class="foto-perfil">
+            <h2>Sobre mi</h2>
+            <p>Hola soy Sebastian estudiante de Desarrollo de Software en ITLA y una persona apasionada por la tecnologia y el aprendizaje constante Actualmente combino mis estudios con mi experiencia laboral en el area administrativa Me interesa especialmente la programacion la inteligencia artificial y el hardware de computadoras Disfruto descubrir como funcionan las cosas resolver problemas y adquirir nuevos conocimientos Mi objetivo es seguir desarrollando mis habilidades y convertir mis ideas en proyectos utiles creativos e innovadores</p>
+            <button class="btn">Contactar conmigo</button>
+        </section>
+
+        <section id="habilidades" class="seccion-habilidades">
+            <h2>Mis intereses y habilidades</h2>
+            <div class="contenedor-flex">
+                <span class="chip">Programacion</span>
+                <span class="chip">Desarrollo Web</span>
+                <span class="chip">HTML y CSS</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">Inteligencia Artificial</span>
+                <span class="chip">Hardware de PC</span>
+                <span class="chip">Resolucion de problemas</span>
+                <span class="chip">Aprendizaje continuo</span>
+                <span class="chip">Creatividad</span>
+            </div>
+        </section>
+
+        <section id="intereses" class="seccion-proyectos">
+            <h2>Galeria de intereses</h2>
+            <div class="contenedor-grid">
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80" alt="Inteligencia Artificial">
+                    <div class="tarjeta-info">
+                        <h3>Inteligencia Artificial</h3>
+                        <p>Exploracion de modelos de aprendizaje automatico y nuevas herramientas inteligentes</p>
+                    </div>
+                </div>
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80" alt="Videojuegos">
+                    <div class="tarjeta-info">
+                        <h3>Videojuegos</h3>
+                        <p>Pasion por las narrativas interactivas el diseno de mecanicas y entretenimiento digital</p>
+                    </div>
+                </div>
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80" alt="Deporte">
+                    <div class="tarjeta-info">
+                        <h3>Deporte</h3>
+                        <p>Actividad fisica y disciplina deportiva para mantener un estilo de vida saludable</p>
+                    </div>
+                </div>
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Desarrollo de Proyectos">
+                    <div class="tarjeta-info">
+                        <h3>Desarrollo de Proyectos</h3>
+                        <p>Creacion de soluciones tecnologicas innovadoras enfocadas en resolver necesidades reales</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Practica 2 Mi Rincon Personal - Sebastian Ferreras</p>
+    </footer>
+</body>
+</html>
+--- styles.css ---
+:root {
+    --bg-body: #0b0f19;
+    --bg-card: #151d30;
+    --bg-subtle: #1e293b;
+    --borde: #26334d;
+    --texto-titulo: #f8fafc;
+    --texto-cuerpo: #cbd5e1;
+    --texto-mute: #94a3b8;
+    --acento: #38bdf8;
+    --btn-bg: #38bdf8;
+    --btn-texto: #0b0f19;
+    --btn-hover: #0284c7;
+    --btn-hover-texto: #ffffff;
+    --fuente: 'Segoe UI', Arial, sans-serif;
+    --radio: 12px;
+    --sombra: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente);
+    background-color: var(--bg-body);
+    color: var(--texto-cuerpo);
+    line-height: 1.6;
+}
+
+.header {
+    background-color: var(--bg-card);
+    padding: 24px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--borde);
+}
+
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 15px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--texto-mute);
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav a:hover {
+    color: var(--acento);
+}
+
+.titulo {
+    font-size: 32px;
+    color: var(--texto-titulo);
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.seccion-perfil,
+.seccion-habilidades,
+.seccion-proyectos {
+    background-color: var(--bg-card);
+    padding: 35px 25px;
+    border-radius: var(--radio);
+    margin-bottom: 35px;
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra);
+}
+
+.seccion-perfil {
+    text-align: center;
+}
+
+.foto-perfil {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 20px auto;
+    border: 3px solid var(--acento);
+}
+
+.seccion-perfil h2,
+.seccion-habilidades h2,
+.seccion-proyectos h2 {
+    font-size: 24px;
+    color: var(--texto-titulo);
+    margin-bottom: 16px;
+}
+
+.seccion-proyectos h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.seccion-perfil p {
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto 25px auto;
+    color: var(--texto-mute);
+}
+
+.btn {
+    background-color: var(--btn-bg);
+    color: var(--btn-texto);
+    border: none;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+    color: var(--btn-hover-texto);
+    transform: translateY(-2px);
+}
+
+.seccion-habilidades {
+    text-align: center;
+}
+
+.contenedor-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.chip {
+    background-color: var(--bg-subtle);
+    color: var(--texto-cuerpo);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--borde);
+    transition: border-color 0.3s, color 0.3s;
+}
+
+.chip:hover {
+    border-color: var(--acento);
+    color: var(--texto-titulo);
+}
+
+.contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    background-color: var(--bg-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    border-color: var(--acento);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.tarjeta-info {
+    padding: 16px;
+}
+
+.tarjeta-info h3 {
+    font-size: 16px;
+    color: var(--texto-titulo);
+    margin-bottom: 8px;
+}
+
+.tarjeta-info p {
+    font-size: 13px;
+    color: var(--texto-mute);
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--texto-mute);
+    font-size: 14px;
+    border-top: 1px solid var(--borde);
+    background-color: var(--bg-card);
+}
+LINK VIDEO YOUTUBE: https://youtu.be/H9Y2OfE_p18
