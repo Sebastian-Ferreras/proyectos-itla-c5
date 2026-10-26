@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Rincon Personal - Sebastian Ferreras</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="modo-oscuro">
+    <header class="header">
+        <nav class="nav">
+            <a href="#sobre-mi">Sobre mi</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#intereses">Intereses</a>
+        </nav>
+        <h1 class="titulo">Mi Rincon Personal - Sebastian Alejandro Ferreras Perez</h1>
+        <button id="btn-modo" class="btn btn-modo">Modo claro</button>
+    </header>
+
+    <main class="contenedor">
+        <section id="sobre-mi" class="seccion-perfil">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80" alt="Foto de programacion" class="foto-perfil">
+            <h2>Sobre mi</h2>
+            <p id="texto-sobre-mi" class="recortado">Hola soy Sebastian estudiante de Desarrollo de Software en ITLA y una persona apasionada por la tecnologia y el aprendizaje constante Actualmente combino mis estudios con mi experiencia laboral en el area administrativa Me interesa especialmente la programacion la inteligencia artificial y el hardware de computadoras Disfruto descubrir como funcionan las cosas resolver problemas y adquirir nuevos conocimientos Mi objetivo es seguir desarrollando mis habilidades y convertir mis ideas en proyectos utiles creativos e innovadores</p>
+            <div class="acciones">
+                <button id="btn-leer-mas" class="btn btn-secundario">Leer mas</button>
+                <button class="btn">Contactar conmigo</button>
+            </div>
+            <div class="me-gusta">
+                <button id="btn-like" class="btn btn-like">&#10084; Me gusta</button>
+                <span id="contador-like" class="contador-like">0 me gusta</span>
+            </div>
+        </section>
+
+        <section id="habilidades" class="seccion-habilidades">
+            <h2>Mis intereses y habilidades</h2>
+            <div class="contenedor-flex">
+                <span class="chip">Programacion</span>
+                <span class="chip">Desarrollo Web</span>
+                <span class="chip">HTML y CSS</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">Inteligencia Artificial</span>
+                <span class="chip">Hardware de PC</span>
+                <span class="chip">Resolucion de problemas</span>
+                <span class="chip">Aprendizaje continuo</span>
+                <span class="chip">Creatividad</span>
+            </div>
+        </section>
+
+        <section id="intereses" class="seccion-proyectos">
+            <h2>Galeria de intereses</h2>
+            <div class="contenedor-grid">
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80" alt="Inteligencia Artificial">
+                    <div class="tarjeta-info">
+                        <h3>Inteligencia Artificial</h3>
+                        <p>Exploracion de modelos de aprendizaje automatico y nuevas herramientas inteligentes</p>
+                    </div>
+                </div>
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80" alt="Videojuegos">
+                    <div class="tarjeta-info">
+                        <h3>Videojuegos</h3>
+                        <p>Pasion por las narrativas interactivas el diseno de mecanicas y entretenimiento digital</p>
+                    </div>
+                </div>
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80" alt="Deporte">
+                    <div class="tarjeta-info">
+                        <h3>Deporte</h3>
+                        <p>Actividad fisica y disciplina deportiva para mantener un estilo de vida saludable</p>
+                    </div>
+                </div>
+                <div class="tarjeta">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Desarrollo de Proyectos">
+                    <div class="tarjeta-info">
+                        <h3>Desarrollo de Proyectos</h3>
+                        <p>Creacion de soluciones tecnologicas innovadoras enfocadas en resolver necesidades reales</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Practica 3 Mi Rincon Personal - Sebastian Ferreras</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
