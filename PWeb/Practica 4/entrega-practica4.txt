@@ -1,0 +1,307 @@
+NOMBRE: Sebastian Alejandro Ferreras Perez
+MATRÍCULA: 20251987
+PRÁCTICA: 4 — Lista de la compra
+
+--- index.html ---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de la compra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <h1>Lista de la compra</h1>
+
+    <form id="formulario" class="formulario">
+      <input type="text" id="entrada" placeholder="Escribe un producto" autocomplete="off">
+      <button type="submit" id="btnAgregar">Agregar</button>
+    </form>
+
+    <div class="barra">
+      <span id="contador">0 productos</span>
+      <button type="button" id="btnOrdenar" class="secundario">Ordenar A-Z</button>
+    </div>
+
+    <ul id="lista" class="lista"></ul>
+    <p id="vacio" class="vacio">Tu lista esta vacia</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+--- styles.css ---
+
+:root {
+  --color-fondo: #eef2f0;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2d27;
+  --color-texto-suave: #5b6b63;
+  --color-texto-apagado: #9aa7a0;
+  --color-texto-inverso: #ffffff;
+  --color-primario: #1e7a4d;
+  --color-primario-oscuro: #176a41;
+  --color-secundario: #e3ebe7;
+  --color-borde: #d3dcd7;
+  --color-separador: #e6ece9;
+  --color-peligro: #c0392b;
+  --color-peligro-fondo: #fdeaea;
+  --color-peligro-hover: #f9d3d3;
+  --color-sombra: rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.contenedor {
+  background: var(--color-superficie);
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px var(--color-sombra);
+  align-self: flex-start;
+}
+
+h1 {
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--color-primario);
+}
+
+.formulario {
+  display: flex;
+  gap: 8px;
+}
+
+.formulario input {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+  outline: none;
+}
+
+.formulario input:focus {
+  border-color: var(--color-primario);
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primario);
+  color: var(--color-texto-inverso);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-primario-oscuro);
+}
+
+button.secundario {
+  background: var(--color-secundario);
+  color: var(--color-texto);
+}
+
+button.secundario:hover {
+  background: var(--color-borde);
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 10px;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.lista {
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid var(--color-separador);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primario);
+  cursor: pointer;
+}
+
+.item .nombre {
+  flex: 1;
+  font-size: 1.05rem;
+  cursor: pointer;
+  word-break: break-word;
+}
+
+.item.completado .nombre {
+  text-decoration: line-through;
+  color: var(--color-texto-apagado);
+}
+
+.item .eliminar {
+  background: var(--color-peligro-fondo);
+  color: var(--color-peligro);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.item .eliminar:hover {
+  background: var(--color-peligro-hover);
+}
+
+.vacio {
+  text-align: center;
+  color: var(--color-texto-apagado);
+  padding: 20px 0 6px;
+}
+
+.oculto {
+  display: none;
+}
+
+--- script.js ---
+
+const formulario = document.getElementById("formulario")
+const entrada = document.getElementById("entrada")
+const lista = document.getElementById("lista")
+const vacio = document.getElementById("vacio")
+const contador = document.getElementById("contador")
+const btnOrdenar = document.getElementById("btnOrdenar")
+
+let productos = []
+let siguienteId = 1
+let ascendente = true
+
+function agregarProducto(nombre) {
+  productos.push({ id: siguienteId, nombre: nombre, completado: false })
+  siguienteId++
+  renderLista()
+}
+
+function alternarCompletado(id) {
+  productos.forEach(function (producto) {
+    if (producto.id === id) {
+      producto.completado = !producto.completado
+    }
+  })
+  renderLista()
+}
+
+function eliminarProducto(id) {
+  productos = productos.filter(function (producto) {
+    return producto.id !== id
+  })
+  renderLista()
+}
+
+function ordenarProductos() {
+  productos.sort(function (a, b) {
+    const resultado = a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" })
+    return ascendente ? resultado : -resultado
+  })
+  ascendente = !ascendente
+  btnOrdenar.textContent = ascendente ? "Ordenar A-Z" : "Ordenar Z-A"
+  renderLista()
+}
+
+function crearItem(producto) {
+  const item = document.createElement("li")
+  item.className = "item"
+  if (producto.completado) {
+    item.classList.add("completado")
+  }
+
+  const casilla = document.createElement("input")
+  casilla.type = "checkbox"
+  casilla.checked = producto.completado
+  casilla.addEventListener("change", function () {
+    alternarCompletado(producto.id)
+  })
+
+  const nombre = document.createElement("span")
+  nombre.className = "nombre"
+  nombre.textContent = producto.nombre
+  nombre.addEventListener("click", function () {
+    alternarCompletado(producto.id)
+  })
+
+  const boton = document.createElement("button")
+  boton.type = "button"
+  boton.className = "eliminar"
+  boton.textContent = "Eliminar"
+  boton.addEventListener("click", function () {
+    eliminarProducto(producto.id)
+  })
+
+  item.append(casilla, nombre, boton)
+  return item
+}
+
+function renderLista() {
+  lista.innerHTML = ""
+  productos.forEach(function (producto) {
+    lista.appendChild(crearItem(producto))
+  })
+
+  if (productos.length === 0) {
+    vacio.classList.remove("oculto")
+  } else {
+    vacio.classList.add("oculto")
+  }
+
+  const total = productos.length
+  contador.textContent = total + (total === 1 ? " producto" : " productos")
+}
+
+formulario.addEventListener("submit", function (evento) {
+  evento.preventDefault()
+  const texto = entrada.value.trim()
+  if (texto === "") {
+    entrada.value = ""
+    entrada.focus()
+    return
+  }
+  agregarProducto(texto)
+  entrada.value = ""
+  entrada.focus()
+})
+
+btnOrdenar.addEventListener("click", ordenarProductos)
+
+renderLista()
+
+LINK VIDEO YOUTUBE: https://youtu.be/F2wTiI3YrPI
