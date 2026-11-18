@@ -1,0 +1,322 @@
+NOMBRE: Sebastian Alejandro Ferreras Perez
+MATRICULA: 20251987
+PRACTICA: 5 - Consumiendo una API
+
+--- index.html ---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador de personajes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Explorador de personajes</h1>
+        <p>Rick and Morty API</p>
+    </header>
+
+    <main class="container">
+        <form id="search-form" class="search">
+            <input type="text" id="search-input" placeholder="Buscar personaje por nombre">
+            <button type="submit">Buscar</button>
+        </form>
+
+        <p id="message" class="message"></p>
+
+        <section id="characters" class="grid"></section>
+
+        <nav class="pagination">
+            <button type="button" id="prev-btn">Anterior</button>
+            <span id="page-info"></span>
+            <button type="button" id="next-btn">Siguiente</button>
+        </nav>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+--- styles.css ---
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0f1419;
+    color: #e6edf3;
+    min-height: 100vh;
+}
+
+.header {
+    text-align: center;
+    padding: 32px 16px 16px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    color: #97ce4c;
+}
+
+.header p {
+    color: #8b98a5;
+    margin-top: 4px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.search {
+    display: flex;
+    gap: 8px;
+    max-width: 520px;
+    margin: 0 auto 24px;
+}
+
+.search input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #2d3748;
+    border-radius: 8px;
+    background: #1a2028;
+    color: #e6edf3;
+    font-size: 1rem;
+}
+
+.search input:focus {
+    outline: 2px solid #97ce4c;
+}
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #97ce4c;
+    color: #0f1419;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #b2e068;
+}
+
+button:disabled {
+    background: #2d3748;
+    color: #6b7785;
+    cursor: not-allowed;
+}
+
+.message {
+    text-align: center;
+    font-size: 1.1rem;
+    min-height: 1.5rem;
+    margin-bottom: 16px;
+    color: #8b98a5;
+}
+
+.message.error {
+    color: #ff6b6b;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.card {
+    background: #1a2028;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #2d3748;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #2d3748;
+    display: block;
+}
+
+.card-body {
+    padding: 14px;
+}
+
+.card-body h2 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.card-body p {
+    color: #8b98a5;
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+.status {
+    font-weight: 600;
+}
+
+.status.alive {
+    color: #55cc44;
+}
+
+.status.dead {
+    color: #ff6b6b;
+}
+
+.status.unknown {
+    color: #d3a64a;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+#page-info {
+    color: #8b98a5;
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+--- script.js ---
+const API_URL = "https://rickandmortyapi.com/api/character";
+
+const form = document.getElementById("search-form");
+const searchInput = document.getElementById("search-input");
+const message = document.getElementById("message");
+const grid = document.getElementById("characters");
+const prevBtn = document.getElementById("prev-btn");
+const nextBtn = document.getElementById("next-btn");
+const pageInfo = document.getElementById("page-info");
+
+let currentPage = 1;
+let currentQuery = "";
+
+function buildUrl(page, query) {
+    const params = new URLSearchParams();
+    params.set("page", page);
+    if (query) {
+        params.set("name", query);
+    }
+    return API_URL + "/?" + params.toString();
+}
+
+function showMessage(text, isError) {
+    message.textContent = text;
+    message.classList.toggle("error", Boolean(isError));
+}
+
+function clearResults() {
+    grid.innerHTML = "";
+    pageInfo.textContent = "";
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+}
+
+function createCard(character) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const image = document.createElement("img");
+    image.src = character.image;
+    image.alt = character.name;
+    image.loading = "lazy";
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const name = document.createElement("h2");
+    name.textContent = character.name;
+
+    const status = document.createElement("p");
+    status.innerHTML = 'Estado: <span class="status ' + character.status.toLowerCase() + '">' + character.status + "</span>";
+
+    const species = document.createElement("p");
+    species.textContent = "Especie: " + character.species;
+
+    body.append(name, status, species);
+    card.append(image, body);
+    return card;
+}
+
+function renderCharacters(characters) {
+    grid.innerHTML = "";
+    characters.forEach(function (character) {
+        grid.appendChild(createCard(character));
+    });
+}
+
+function updatePagination(info) {
+    prevBtn.disabled = !info.prev;
+    nextBtn.disabled = !info.next;
+    pageInfo.textContent = "Pagina " + currentPage + " de " + info.pages;
+}
+
+async function fetchCharacters(page, query) {
+    clearResults();
+    showMessage("Cargando...", false);
+
+    try {
+        const response = await fetch(buildUrl(page, query));
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error("No se encontraron personajes");
+            }
+            throw new Error("Error al consultar la API");
+        }
+
+        const data = await response.json();
+        currentPage = page;
+        currentQuery = query;
+        showMessage("", false);
+        renderCharacters(data.results);
+        updatePagination(data.info);
+    } catch (error) {
+        const text = error instanceof TypeError ? "No se pudo conectar con la API, intenta de nuevo en unos segundos" : error.message;
+        showMessage(text, true);
+    }
+}
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    fetchCharacters(1, searchInput.value.trim());
+});
+
+prevBtn.addEventListener("click", function () {
+    fetchCharacters(currentPage - 1, currentQuery);
+});
+
+nextBtn.addEventListener("click", function () {
+    fetchCharacters(currentPage + 1, currentQuery);
+});
+
+fetchCharacters(1, "");
+
+LINK VIDEO YOUTUBE: https://youtu.be/-EPSHo_yZZ4
