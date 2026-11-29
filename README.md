@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📚 proyectos-itla-c5
+# 📚 Proyectos ITLA C-5
 
 **Proyectos y prácticas del ITLA · Cuatrimestre 5**
 
@@ -20,7 +20,6 @@
 - [🌐 Programación Web](#-programación-web)
 - [📊 Minería e Inteligencia de Negocios](#-minería-e-inteligencia-de-negocios)
 - [🚀 Cómo ejecutar](#-cómo-ejecutar)
-- [👤 Autor](#-autor)
 
 ---
 
