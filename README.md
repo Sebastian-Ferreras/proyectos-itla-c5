@@ -7,6 +7,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 
@@ -34,6 +35,7 @@ Carpeta: [`PWeb`](PWeb)
 | 3 | [**Mi Rincón Personal Interactivo**](PWeb/Practica%203) | Versión interactiva con JavaScript | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
 | 4 | [**Lista de la compra**](PWeb/Practica%204) | Aplicación para gestionar una lista de compras | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
 | 5 | [**Explorador de personajes**](PWeb/Practica%205) | Explorador de personajes con JavaScript | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
+| 6 | [**API REST de productos**](PWeb/Practica%206/Practica%206) | API con Express: CRUD de productos (GET, POST, PUT, DELETE) | ![Node](https://img.shields.io/badge/-Node.js-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/-Express-000000?logo=express&logoColor=white) |
 
 ---
 
@@ -51,6 +53,8 @@ Carpeta: [`Mineria e Inteligencia de Negocios`](Mineria%20e%20Inteligencia%20de%
 ## 🚀 Cómo ejecutar
 
 **Programación Web:** abre el `index.html` de la práctica en tu navegador.
+
+**Práctica 6 (Node.js):** desde su carpeta, ejecuta `npm install` y `npm start` (servidor en http://localhost:3000).
 
 **Minería (Python):** desde la carpeta de la práctica:
 
