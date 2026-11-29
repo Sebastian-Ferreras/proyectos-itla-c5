@@ -1,44 +1,63 @@
-# Cronograma de Aprendizaje: C# → Stack del Proyecto
+<div align="center">
 
-Cronograma de referencia de **~10 semanas**, pensado para alguien con experiencia previa en programación y en C#/.NET a nivel de proyecto (no un principiante absoluto), acelerando fundamentos y profundizando en lo específicamente nuevo: Clean Architecture, PostgreSQL/Npgsql e integración de storage en la nube. Ajusta los rangos según tu ritmo real — son un punto de partida, no una obligación.
+# 📚 proyectos-itla-c5
 
-## Vista general
+**Proyectos y prácticas del ITLA · Cuatrimestre 5**
 
-| Semana(s) | Enfoque | Módulo de la guía |
-|---|---|---|
-| 0 (1-2 días) | Diagnóstico de fundamentos | Módulo 0 |
-| 1 | Fundamentos de C# (repaso acelerado) | Módulo 1 |
-| 2 | C# intermedio-avanzado | Módulo 2 |
-| 3-5 | ASP.NET Core Web API + Clean Architecture | Módulo 3 |
-| 6-7 | PostgreSQL + EF Core (Npgsql) | Módulo 4 |
-| 8 | Seguridad: JWT + BCrypt | Módulo 5 |
-| 9 (parte) | Almacenamiento en la nube | Módulo 6 |
-| 9-10 | Integración frontend + proyecto integrador | Módulo 7 + práctica |
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+
+</div>
 
 ---
 
-## Semana 0 — Diagnóstico (1-2 días)
+## 📑 Contenido
 
-- Resolver el ejercicio diagnóstico del Módulo 0 sin ayuda externa.
-- Definir, según el resultado, si el Módulo 1 se recorre en 3 días o en 1 semana completa.
+- [🌐 Programación Web](#-programación-web)
+- [📊 Minería e Inteligencia de Negocios](#-minería-e-inteligencia-de-negocios)
+- [🚀 Cómo ejecutar](#-cómo-ejecutar)
+- [👤 Autor](#-autor)
 
-## Semana 1 — Fundamentos de C#
+---
 
-- Días 1-2: tipos, control de flujo, colecciones.
-- Días 3-4: OOP completo (herencia, polimorfismo, interfaces), manejo de excepciones.
-- Día 5: genéricos y nullable reference types.
-- Fin de semana: ejercicios 1-4 del Módulo 1 + iniciar módulo "Foundational C# with Microsoft" en freeCodeCamp en paralelo.
+## 🌐 Programación Web
 
-## Semana 2 — C# intermedio-avanzado
+Carpeta: [`PWeb`](PWeb)
 
-- Días 1-2: delegates, eventos, extension methods.
-- Día 3: records y pattern matching avanzado.
-- Días 4-5: async/await en profundidad (el tema donde más vale la pena invertir tiempo extra).
-- Fin de semana: LINQ avanzado y `IQueryable` vs `IEnumerable`, ejercicios 1-4 del Módulo 2.
+| # | Práctica | Descripción | Tecnologías |
+|:-:|---|---|---|
+| 1 | [**The Mentalist**](PWeb/Practica%201) | Página temática en HTML y CSS | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) |
+| 2 | [**Mi Rincón Personal**](PWeb/Practica%202) | Maquetación de una página personal | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) |
+| 3 | [**Mi Rincón Personal Interactivo**](PWeb/Practica%203) | Versión interactiva con JavaScript | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
+| 4 | [**Lista de la compra**](PWeb/Practica%204) | Aplicación para gestionar una lista de compras | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
+| 5 | [**Explorador de personajes**](PWeb/Practica%205) | Explorador de personajes con JavaScript | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
 
-## Semanas 3-5 — ASP.NET Core + Clean Architecture
+---
 
-- Semana 3: anatomía de una Web API en .NET, middleware pipeline, DI nativa; comenzar la trayectoria de Microsoft Learn de ASP.NET Core.
-- Semana 4: Clean Architecture — estudiar a fondo el repositorio de referencia (Jason Taylor o eShopOnWeb), migrar mentalmente GastosApp a esta estructura (ejercicio 1).
-- Semana 5: Repository + Unit of Work, DTOs, validación, middleware de excepciones global; implementar el CRUD completo del ejercicio 2 y 3.
+## 📊 Minería e Inteligencia de Negocios
+
+Carpeta: [`Mineria e Inteligencia de Negocios`](Mineria%20e%20Inteligencia%20de%20Negocios)
+
+| Práctica | Descripción | Dataset | Tecnologías |
+|---|---|---|---|
+| [**Práctica 1**](Mineria%20e%20Inteligencia%20de%20Negocios/Practica%201) | Análisis de precios con gráfico de dispersión por región | `avocado.csv` 🥑 | ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/-Pandas-150458?logo=pandas&logoColor=white) ![Matplotlib](https://img.shields.io/badge/-Matplotlib-11557c) |
+| [**Asignación 1**](Mineria%20e%20Inteligencia%20de%20Negocios/Asignacion%201) | Comparativa de películas vs. series | `netflix_titles.csv` 🎬 | ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/-Pandas-150458?logo=pandas&logoColor=white) ![Matplotlib](https://img.shields.io/badge/-Matplotlib-11557c) |
+
+---
+
+## 🚀 Cómo ejecutar
+
+**Programación Web:** abre el `index.html` de la práctica en tu navegador.
+
+**Minería (Python):** desde la carpeta de la práctica:
+
+```powershell
+pip install -r requirements.txt
+python main.py
+```
+
+---
 
