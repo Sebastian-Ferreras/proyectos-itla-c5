@@ -1,6 +1,6 @@
 # Asignación 3 - Lista de la compra (React)
 
-Parte 2 de la Asignación 3 de Programación Web: la lista de la compra de la Práctica 4, reconstruida con React y Vite. Permite agregar, marcar, eliminar y ordenar productos, muestra los pendientes y guarda la lista en `localStorage`.
+La lista de la compra de la Práctica 4, reconstruida con React y Vite. Permite agregar, marcar, eliminar y ordenar productos, muestra los pendientes y guarda la lista en `localStorage`.
 
 ## Requisitos
 
@@ -11,15 +11,6 @@ Parte 2 de la Asignación 3 de Programación Web: la lista de la compra de la Pr
 ```bash
 npm install
 npm run dev
-```
-
-La aplicación queda en http://localhost:5173
-
-## Otros comandos
-
-```bash
-npm run build     # build de producción en dist/
-npm run lint      # revisa el código con oxlint
 ```
 
 ## Estructura
