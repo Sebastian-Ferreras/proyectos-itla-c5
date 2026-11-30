@@ -137,5 +137,5 @@ const productoSchema = new mongoose.Schema({
 
 module.exports = mongoose.model("Producto", productoSchema)
 
-LINK REPOSITORIO GITHUB: https://github.com/Sebastian-Ferreras/proyectos-itla-c5
+LINK REPOSITORIO GITHUB: https://github.com/Sebastian-Ferreras/proyectos-itla-c5/tree/main/PWeb/Practica%207
 LINK VIDEO YOUTUBE: https://youtu.be/YKWq94aenBg
