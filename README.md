@@ -7,6 +7,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
@@ -36,6 +37,7 @@ Carpeta: [`PWeb`](PWeb)
 | 5 | [**Explorador de personajes**](PWeb/Practica%205) | Explorador de personajes con JavaScript | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
 | 6 | [**API REST de productos**](PWeb/Practica%206) | API con Express: CRUD de productos (GET, POST, PUT, DELETE) | ![Node](https://img.shields.io/badge/-Node.js-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/-Express-000000?logo=express&logoColor=white) |
 | 7 | [**API de productos con MongoDB**](PWeb/Practica%207) | API con Express y Mongoose: CRUD de productos persistido en MongoDB Atlas | ![Node](https://img.shields.io/badge/-Node.js-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/-Express-000000?logo=express&logoColor=white) ![MongoDB](https://img.shields.io/badge/-MongoDB-47A248?logo=mongodb&logoColor=white) |
+| A3 | [**Asignación 3. Lista de la compra con React**](PWeb/Asignacion%203) | La lista de la compra de la Práctica 4 reconstruida con React y Vite | ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/-Vite-646CFF?logo=vite&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
 
 ---
 
@@ -55,6 +57,8 @@ Carpeta: [`Mineria e Inteligencia de Negocios`](Mineria%20e%20Inteligencia%20de%
 **Programación Web:** abre el `index.html` de la práctica en tu navegador.
 
 **Prácticas 6 y 7 (Node.js):** desde su carpeta, ejecuta `npm install` y `npm start` (servidor en http://localhost:3000). La Práctica 7 necesita un `.env` con `MONGODB_URI` (ver `.env.example`).
+
+**Asignación 3 (React):** desde su carpeta, ejecuta `npm install` y `npm run dev` (aplicación en http://localhost:5173).
 
 **Minería (Python):** desde la carpeta de la práctica:
 
