@@ -37,6 +37,7 @@ Carpeta: [`PWeb`](PWeb)
 | 5 | [**Explorador de personajes**](PWeb/Practica%205) | Explorador de personajes con JavaScript | ![HTML](https://img.shields.io/badge/-HTML-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/-CSS-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
 | 6 | [**API REST de productos**](PWeb/Practica%206) | API con Express: CRUD de productos (GET, POST, PUT, DELETE) | ![Node](https://img.shields.io/badge/-Node.js-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/-Express-000000?logo=express&logoColor=white) |
 | 7 | [**API de productos con MongoDB**](PWeb/Practica%207) | API con Express y Mongoose: CRUD de productos persistido en MongoDB Atlas | ![Node](https://img.shields.io/badge/-Node.js-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/-Express-000000?logo=express&logoColor=white) ![MongoDB](https://img.shields.io/badge/-MongoDB-47A248?logo=mongodb&logoColor=white) |
+| 8 | [**MVC y autenticación con JWT**](PWeb/Practica%208) | API de productos con arquitectura MVC, registro y login de usuarios y rutas protegidas con JWT | ![Node](https://img.shields.io/badge/-Node.js-339933?logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/-Express-000000?logo=express&logoColor=white) ![MongoDB](https://img.shields.io/badge/-MongoDB-47A248?logo=mongodb&logoColor=white) ![JWT](https://img.shields.io/badge/-JWT-000000?logo=jsonwebtokens&logoColor=white) |
 | A3 | [**Asignación 3. Lista de la compra con React**](PWeb/Asignacion%203) | La lista de la compra de la Práctica 4 reconstruida con React y Vite | ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/-Vite-646CFF?logo=vite&logoColor=white) ![JS](https://img.shields.io/badge/-JS-F7DF1E?logo=javascript&logoColor=black) |
 
 ---
@@ -56,7 +57,7 @@ Carpeta: [`Mineria e Inteligencia de Negocios`](Mineria%20e%20Inteligencia%20de%
 
 **Programación Web:** abre el `index.html` de la práctica en tu navegador.
 
-**Prácticas 6 y 7 (Node.js):** desde su carpeta, ejecuta `npm install` y `npm start` (servidor en http://localhost:3000). La Práctica 7 necesita un `.env` con `MONGODB_URI` (ver `.env.example`).
+**Prácticas 6, 7 y 8 (Node.js):** desde su carpeta, ejecuta `npm install` y `npm start` (servidor en http://localhost:3000). Las Prácticas 7 y 8 necesitan un `.env` con `MONGODB_URI` (y `JWT_SECRET` en la 8), ver `.env.example`.
 
 **Asignación 3 (React):** desde su carpeta, ejecuta `npm install` y `npm run dev` (aplicación en http://localhost:5173).
 
