@@ -288,4 +288,4 @@ const verificarToken = (req, res, next) => {
 module.exports = verificarToken
 
 LINK REPOSITORIO GITHUB: https://github.com/Sebastian-Ferreras/proyectos-itla-c5/tree/main/PWeb/Practica%208
-LINK VIDEO YOUTUBE: PENDIENTE
+LINK VIDEO YOUTUBE: https://youtu.be/AIMUn-FPRb0
