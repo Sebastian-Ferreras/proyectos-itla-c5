@@ -1,0 +1,291 @@
+NOMBRE: Sebastian Alejandro Ferreras Perez
+MATRICULA: 20251987
+PRACTICA: 8 - Arquitectura MVC y autenticacion con JWT
+
+--- app.js ---
+require("dotenv").config()
+
+const express = require("express")
+const mongoose = require("mongoose")
+
+const PORT = process.env.PORT || 3000
+
+const app = express()
+
+app.use(express.json())
+
+app.use("/productos", require("./routes/productoRoutes"))
+app.use("/auth", require("./routes/authRoutes"))
+
+// El servidor solo arranca si hay base de datos, para no aceptar peticiones que van a fallar
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => {
+        console.log("Conectado a MongoDB")
+        app.listen(PORT, () => {
+            console.log(`Servidor corriendo en http://localhost:${PORT}`)
+        })
+    })
+    .catch(error => {
+        console.error("Error al conectar con MongoDB:", error.message)
+        process.exit(1)
+    })
+
+--- models/Usuario.js ---
+const mongoose = require("mongoose")
+
+const usuarioSchema = new mongoose.Schema({
+    nombre: { type: String, required: true, trim: true },
+    // unique crea un indice en MongoDB que impide emails repetidos
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    // aqui se guarda el hash de bcrypt, nunca la clave real
+    password: { type: String, required: true }
+})
+
+module.exports = mongoose.model("Usuario", usuarioSchema)
+
+--- controllers/authController.js ---
+const bcrypt = require("bcryptjs")
+const jwt = require("jsonwebtoken")
+const Usuario = require("../models/Usuario")
+
+const RONDAS_BCRYPT = 10
+const DURACION_TOKEN = "1h"
+const CODIGO_DUPLICADO = 11000
+
+const esTextoVacio = valor => typeof valor !== "string" || valor.trim() === ""
+
+// Datos publicos del usuario, sin la clave
+const datosPublicos = usuario => ({
+    _id: usuario._id,
+    nombre: usuario.nombre,
+    email: usuario.email
+})
+
+const registro = async (req, res) => {
+    try {
+        const { nombre, email, password } = req.body || {}
+
+        if ([nombre, email, password].some(esTextoVacio)) {
+            return res.status(400).json({ mensaje: "Los campos nombre, email y password son obligatorios" })
+        }
+
+        const existente = await Usuario.findOne({ email: email.trim().toLowerCase() })
+
+        if (existente) {
+            return res.status(409).json({ mensaje: "Ya existe un usuario con ese email" })
+        }
+
+        const passwordHash = await bcrypt.hash(password, RONDAS_BCRYPT)
+        const usuario = await Usuario.create({ nombre, email, password: passwordHash })
+
+        res.status(201).json({ mensaje: "Usuario registrado", usuario: datosPublicos(usuario) })
+    } catch (error) {
+        // Dos registros simultaneos pueden pasar la busqueda, el indice unico los frena
+        if (error.code === CODIGO_DUPLICADO) {
+            return res.status(409).json({ mensaje: "Ya existe un usuario con ese email" })
+        }
+
+        console.error(error)
+        res.status(500).json({ mensaje: "Error del servidor" })
+    }
+}
+
+const login = async (req, res) => {
+    try {
+        const { email, password } = req.body || {}
+
+        if ([email, password].some(esTextoVacio)) {
+            return res.status(400).json({ mensaje: "Los campos email y password son obligatorios" })
+        }
+
+        const usuario = await Usuario.findOne({ email: email.trim().toLowerCase() })
+        const passwordValido = usuario && await bcrypt.compare(password, usuario.password)
+
+        // Mismo mensaje en ambos casos para no revelar si el email existe
+        if (!passwordValido) {
+            return res.status(401).json({ mensaje: "Credenciales invalidas" })
+        }
+
+        const token = jwt.sign({ id: usuario._id }, process.env.JWT_SECRET, { expiresIn: DURACION_TOKEN })
+
+        res.status(200).json({ mensaje: "Login exitoso", token, usuario: datosPublicos(usuario) })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ mensaje: "Error del servidor" })
+    }
+}
+
+module.exports = { registro, login }
+
+--- controllers/productoController.js ---
+const Producto = require("../models/Producto")
+
+const MENSAJE_NO_ENCONTRADO = "Producto no encontrado"
+const MENSAJE_CAMPOS = "Los campos nombre, descripcion y precio son obligatorios"
+
+const estaVacio = valor => valor === undefined || valor === null || valor === ""
+
+const faltanCampos = ({ nombre, descripcion, precio } = {}) =>
+    [nombre, descripcion, precio].some(estaVacio)
+
+// Id con formato invalido y datos que rompen el schema son error del cliente (400)
+const responderError = (res, error) => {
+    if (error.name === "CastError") {
+        return res.status(400).json({ mensaje: "Id no valido" })
+    }
+
+    if (error.name === "ValidationError") {
+        return res.status(400).json({ mensaje: error.message })
+    }
+
+    console.error(error)
+    res.status(500).json({ mensaje: "Error del servidor" })
+}
+
+const listarProductos = async (req, res) => {
+    try {
+        const productos = await Producto.find().sort({ creadoEn: -1 })
+        res.json(productos)
+    } catch (error) {
+        responderError(res, error)
+    }
+}
+
+const obtenerProducto = async (req, res) => {
+    try {
+        const producto = await Producto.findById(req.params.id)
+
+        if (!producto) {
+            return res.status(404).json({ mensaje: MENSAJE_NO_ENCONTRADO })
+        }
+
+        res.json(producto)
+    } catch (error) {
+        responderError(res, error)
+    }
+}
+
+const crearProducto = async (req, res) => {
+    try {
+        if (faltanCampos(req.body)) {
+            return res.status(400).json({ mensaje: MENSAJE_CAMPOS })
+        }
+
+        const { nombre, descripcion, precio } = req.body
+        const producto = await Producto.create({ nombre, descripcion, precio })
+
+        res.status(201).json(producto)
+    } catch (error) {
+        responderError(res, error)
+    }
+}
+
+const actualizarProducto = async (req, res) => {
+    try {
+        // runValidators solo revisa los campos enviados, por eso se validan antes
+        if (faltanCampos(req.body)) {
+            return res.status(400).json({ mensaje: MENSAJE_CAMPOS })
+        }
+
+        const { nombre, descripcion, precio } = req.body
+        const producto = await Producto.findByIdAndUpdate(
+            req.params.id,
+            { nombre, descripcion, precio },
+            { new: true, runValidators: true }
+        )
+
+        if (!producto) {
+            return res.status(404).json({ mensaje: MENSAJE_NO_ENCONTRADO })
+        }
+
+        res.status(200).json(producto)
+    } catch (error) {
+        responderError(res, error)
+    }
+}
+
+const eliminarProducto = async (req, res) => {
+    try {
+        const producto = await Producto.findByIdAndDelete(req.params.id)
+
+        if (!producto) {
+            return res.status(404).json({ mensaje: MENSAJE_NO_ENCONTRADO })
+        }
+
+        res.status(200).json({ mensaje: "Producto eliminado", producto })
+    } catch (error) {
+        responderError(res, error)
+    }
+}
+
+module.exports = {
+    listarProductos,
+    obtenerProducto,
+    crearProducto,
+    actualizarProducto,
+    eliminarProducto
+}
+
+--- routes/authRoutes.js ---
+const express = require("express")
+const { registro, login } = require("../controllers/authController")
+
+const router = express.Router()
+
+router.post("/registro", registro)
+router.post("/login", login)
+
+module.exports = router
+
+--- routes/productoRoutes.js ---
+const express = require("express")
+const verificarToken = require("../middlewares/auth")
+const {
+    listarProductos,
+    obtenerProducto,
+    crearProducto,
+    actualizarProducto,
+    eliminarProducto
+} = require("../controllers/productoController")
+
+const router = express.Router()
+
+// Lectura publica
+router.get("/", listarProductos)
+router.get("/:id", obtenerProducto)
+
+// Escritura solo con token
+router.post("/", verificarToken, crearProducto)
+router.put("/:id", verificarToken, actualizarProducto)
+router.delete("/:id", verificarToken, eliminarProducto)
+
+module.exports = router
+
+--- middlewares/auth.js ---
+const jwt = require("jsonwebtoken")
+
+const PREFIJO_BEARER = "Bearer "
+
+// Deja pasar la peticion solo si trae un token valido
+const verificarToken = (req, res, next) => {
+    const encabezado = req.headers.authorization
+
+    if (!encabezado || !encabezado.startsWith(PREFIJO_BEARER)) {
+        return res.status(401).json({ mensaje: "Falta el token de autenticacion" })
+    }
+
+    const token = encabezado.slice(PREFIJO_BEARER.length)
+
+    try {
+        // verify lanza error si el token fue alterado o ya expiro
+        req.usuario = jwt.verify(token, process.env.JWT_SECRET)
+        next()
+    } catch (error) {
+        res.status(401).json({ mensaje: "Token invalido o expirado" })
+    }
+}
+
+module.exports = verificarToken
+
+LINK REPOSITORIO GITHUB: https://github.com/Sebastian-Ferreras/proyectos-itla-c5/tree/main/PWeb/Practica%208
+LINK VIDEO YOUTUBE: PENDIENTE
