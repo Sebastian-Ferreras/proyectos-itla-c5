@@ -77,7 +77,7 @@ PREGUNTAS = [
             "cuanto tiempo toma graduarse",
             "duracion de las carreras",
         ],
-        "respuesta": "Las carreras de tecnologo se cursan por cuatrimestres y duran alrededor de dos anios "
+        "respuesta": "Las carreras de tecnologo se cursan por cuatrimestres y duran alrededor de dos años"
                      "y medio, segun el plan de estudios.",
     },
     {
