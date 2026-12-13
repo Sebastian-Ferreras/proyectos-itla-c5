@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Netflix</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Dashboard de Netflix</h1>
+        <p>Visualizaciones del catalogo de peliculas y series</p>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Top 10 directores con mas titulos</h2>
+            <div id="directors-chart" class="bars"></div>
+        </section>
+        <section class="card">
+            <h2>Peliculas vs series</h2>
+            <div id="types-chart" class="bars"></div>
+        </section>
+        <section class="card wide">
+            <h2>Top 5 clasificaciones (listed_in)</h2>
+            <div id="genres-chart" class="bars"></div>
+            <ul class="legend">
+                <li><span class="dot movie"></span>Pelicula</li>
+                <li><span class="dot show"></span>Serie</li>
+            </ul>
+        </section>
+    </main>
+    <script src="datos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
