@@ -50,6 +50,7 @@ Carpeta: [`Mineria e Inteligencia de Negocios`](Mineria%20e%20Inteligencia%20de%
 |---|---|---|---|
 | [**Práctica 1**](Mineria%20e%20Inteligencia%20de%20Negocios/Practica%201) | Análisis de precios con gráfico de dispersión por región | `avocado.csv` 🥑 | ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/-Pandas-150458?logo=pandas&logoColor=white) ![Matplotlib](https://img.shields.io/badge/-Matplotlib-11557c) |
 | [**Asignación 1**](Mineria%20e%20Inteligencia%20de%20Negocios/Asignacion%201) | Comparativa de películas vs. series | `netflix_titles.csv` 🎬 | ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/-Pandas-150458?logo=pandas&logoColor=white) ![Matplotlib](https://img.shields.io/badge/-Matplotlib-11557c) |
+| [**Chatbot**](Mineria%20e%20Inteligencia%20de%20Negocios/Chatbot) | Chatbot que responde preguntas sobre el ITLA, con las preguntas y respuestas separadas del código | `respuestas.py` 🤖 | ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) |
 
 ---
 
@@ -67,6 +68,8 @@ Carpeta: [`Mineria e Inteligencia de Negocios`](Mineria%20e%20Inteligencia%20de%
 pip install -r requirements.txt
 python main.py
 ```
+
+El Chatbot solo usa la librería estándar de Python, así que basta con `python main.py` (escribe `salir` para terminar).
 
 ---
 
