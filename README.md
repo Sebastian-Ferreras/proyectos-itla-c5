@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📚 Proyectos ITLA C-5
+# 📚 Proyectos ITLA Cuatrimestre 5
 
 **Proyectos y prácticas del ITLA · Cuatrimestre 5**
 
